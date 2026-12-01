@@ -4,7 +4,7 @@ date: 2026-12-01
 updated: 2026-12-01
 description: "पीएम-किसान सन्मान निधी योजनेचा लाभ अखंडितपणे मिळवण्यासाठी ई-केवायसी (e-KYC) अनिवार्य आहे. आता तुम्ही घरबसल्या तुमच्या स्मार्टफोनवरून फेस ऑथेंटिकेशनद्वारे स्वतःची ई-केवायसी कशी करू शकता, याची सविस्तर माहिती."
 tag: पीएम-किसान
-emoji: 🌾
+image: [/blog/images/pm-kisan-ekyc.jpg](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2105745&reg=48&lang=2)
 cta_note: "प्रधानमंत्री किसान सन्मान निधी योजना"
 cta_text: "अधिक माहितीसाठी भेट द्या"
 cta_url: "https://shetkarisevarth.in/pm-kisan.html"
