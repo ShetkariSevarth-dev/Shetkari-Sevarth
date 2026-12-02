@@ -30,9 +30,16 @@ def mr_date(d):
     s = f"{d.day} {MONTHS[d.month-1]} {d.year}"
     return "".join(MR[int(c)] if c.isdigit() else c for c in s)
 
+def img_src(u):
+    """http(s) link, /root-path, किंवा फक्त फाइलचे नाव (उदा. maize.jpg -> /blog/images/maize.jpg)"""
+    u = u.strip()
+    if re.match(r"^(https?:)?//|^/|^data:", u): return u
+    return "/blog/images/" + u
+
 def inline(t):
     t = html.escape(t, quote=False)
-    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", r'<img src="\2" alt="\1" loading="lazy">', t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
+               lambda m: f'<img src="{img_src(m.group(2))}" alt="{m.group(1)}" loading="lazy" decoding="async">', t)
     def _link(m):
         txt, href = m.group(1), m.group(2)
         if href.lower().split("?")[0].endswith(".pdf"):
@@ -68,6 +75,7 @@ def table_html(rows):
 
 def md_to_html(md):
     out, para, items, kind = [], [], [], None
+    toc = []                                   # (id, मथळा) - लेखाच्या वरच्या "या लेखात" यादीसाठी
     def flush_p():
         nonlocal para
         if para: out.append("<p>" + inline(" ".join(para)) + "</p>"); para = []
@@ -87,9 +95,19 @@ def md_to_html(md):
             while i < len(lines) and lines[i].strip().startswith("|"):
                 rows.append(lines[i].strip()); i += 1
             out.append(table_html(rows)); continue
+        fig = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)$", s)
+        if fig:
+            flush_p(); flush_l()
+            src = html.escape(img_src(fig.group(2)), quote=True); alt = html.escape(fig.group(1), quote=True)
+            cap = f"<figcaption>{alt}</figcaption>" if alt else ""
+            out.append(f'<figure><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></a>{cap}</figure>')
+            continue
         m = re.match(r"^(#{1,3})\s+(.*)", s)
         if m:
             flush_p(); flush_l(); n = max(2, len(m.group(1)))
+            if n == 2:
+                toc.append((f"s{len(toc)+1}", m.group(2)))
+                out.append(f'<h2 id="s{len(toc)}">{inline(m.group(2))}</h2>'); continue
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); continue
         if s in ("---", "***"): flush_p(); flush_l(); out.append("<hr>"); continue
         bm = re.match(r"^[-*]\s+(.*)", s); om = re.match(r"^\d+[.)]\s+(.*)", s)
@@ -101,7 +119,7 @@ def md_to_html(md):
             flush_p(); flush_l(); out.append("<blockquote>" + inline(s.lstrip("> ")) + "</blockquote>"); continue
         flush_l(); para.append(s)
     flush_p(); flush_l()
-    return "\n".join(out)
+    return "\n".join(out), toc
 
 def parse(path):
     text = path.read_text(encoding="utf-8").lstrip("\ufeff")
@@ -143,8 +161,9 @@ def hero(post):
         style = (f' style="background-image:linear-gradient(180deg,rgba(6,78,59,.15) 0%,rgba(6,78,59,.88) 100%),'
                  f'url(\'{css_url(post["image"])}\')"')
     emoji = "" if post["image"] else f'<span class="emoji">{post["emoji"]}</span>'
-    tag = f'<span class="tag">{html.escape(post["tag"])}</span><br>' if post["tag"] else ""
-    return (f'<section class="hero"{style}><div class="hero-in">{emoji}{tag}'
+    tag = f'<span class="tag">{html.escape(post["tag"])}</span>' if post["tag"] else ""
+    top = f'<div class="hero-top">{emoji}{tag}</div>' if (emoji or tag) else ""
+    return (f'<section class="hero"{style}><div class="hero-in">{top}'
             f'<h1>{html.escape(post["title"])}</h1>'
             f'<p class="meta">📅 {post["date_mr"]} &nbsp;·&nbsp; ⏱ वाचन वेळ सुमारे {mr_num(post["mins"])} मिनिटे</p>'
             f'</div></section>')
@@ -178,6 +197,11 @@ def info_row(post):
         parts.append(f'📎 स्रोत: {src}')
     return f'<div class="info-row">{" &nbsp;·&nbsp; ".join(parts)}</div>' if parts else ""
 
+def toc_html(toc):
+    if len(toc) < 4: return ""
+    lis = "".join(f'<li><a href="#{i}">{html.escape(re.sub(r"[*_`]", "", t))}</a></li>' for i, t in toc)
+    return f'<nav class="toc"><details open><summary>📑 या लेखात काय आहे</summary><ol>{lis}</ol></details></nav>'
+
 def abs_url(u):
     return u if u.startswith("http") else SITE + (u if u.startswith("/") else "/" + u)
 
@@ -208,7 +232,7 @@ def main():
         except ValueError: print(f"skip {p.name}: missing/invalid date (use YYYY-MM-DD)"); continue
         if d > today: print(f"scheduled {p.name} -> {d}"); continue
         posts.append({"slug": p.stem, "d": d, "date_mr": mr_date(d), "title": meta.get("title") or p.stem,
-                      "description": meta.get("description", ""), "image": meta.get("image", ""),
+                      "description": meta.get("description", ""), "image": img_src(meta["image"]) if meta.get("image") else "",
                       "alt": meta.get("image_alt", ""), "emoji": meta.get("emoji", DEFAULT_EMOJI),
                       "tag": meta.get("tag", ""), "mins": minutes(body), "body": body,
                       "updated": parse_date(meta.get("updated", "")), "source": meta.get("source", ""), "source_url": meta.get("source_url", ""),
@@ -220,7 +244,8 @@ def main():
         url = f"{SITE}/blog/{post['slug']}.html"
         others = [x for x in posts if x["slug"] != post["slug"]][:3]
         related = ('<h2 class="sec-title">📚 इतर लेख</h2><div class="cards">' + "".join(card(x) for x in others) + "</div>") if others else ""
-        page_body = hero(post) + info_row(post) + f"<article>{md_to_html(post['body'])}</article>" + share(post) + wa_card() + cta(post) + related
+        body_html, toc = md_to_html(post["body"])
+        page_body = hero(post) + info_row(post) + toc_html(toc) + f"<article>{body_html}</article>" + share(post) + wa_card() + cta(post) + related
         image = post["image"] or DEFAULT_OG_IMAGE
         og = f'<meta property="og:image" content="{html.escape(abs_url(image), quote=True)}">\n<meta name="twitter:card" content="summary_large_image">\n' + json_ld(post, url, image)
         page = fill(TEMPLATE, title=html.escape(post["title"]), description=html.escape(post["description"], quote=True),
