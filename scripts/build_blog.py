@@ -130,6 +130,10 @@ def parse(path):
             if ":" in l:
                 k, v = l.split(":", 1); meta[k.strip().lower()] = v.strip().strip('"\'')
         body = m.group(2)
+        # चुकून [नाव](link) असे लिहिले तरी link चालावी
+        for k in ("source_url", "cta_url", "image"):
+            mm = re.match(r"^\[[^\]]*\]\(([^)\s]+)\)$", meta.get(k, ""))
+            if mm: meta[k] = mm.group(1)
     return meta, body
 
 def fill(tpl, **kw):
