@@ -6,10 +6,10 @@ description: प्रकल्पातील सुरक्षित क्�
 tag: कृषी संजीवनी प्रकल्प
 emoji: 💧
 source: नानाजी देशमुख कृषी संजीवनी प्रकल्प - मार्गदर्शक सूचना (दि. २७ नोव्हेंबर २०२६)
-source_url: [https://dbtndksp.mahapocra.gov.in/IndividualFarmer/Login](https://drive.google.com/file/d/1fFvYV40NqEJ1Nw0t4AYW0YITTdsIiPQj/view?usp=drive_link)
+source_url: https://drive.google.com/file/d/1fFvYV40NqEJ1Nw0t4AYW0YITTdsIiPQj/view?usp=drive_link
 cta_note: अर्ज सुरू होण्याची तारीख जाहीर होताच येथे अर्ज करा
 cta_text: 🌐 प्रकल्पाचे डीबीटी पोर्टल
-cta_url: https://dbt-ndksp.mahapocra.gov.in/IndividualFarmer/Login
+cta_url: https://dbtndksp.mahapocra.gov.in/IndividualFarmer/Login
 ---
 
 महाराष्ट्र शासनाचा कृषी विभाग जागतिक बँकेच्या आर्थिक सहाय्याने **नानाजी देशमुख कृषी संजीवनी प्रकल्प (पोकरा) टप्पा-२** राबवत आहे. या प्रकल्पात आता वैयक्तिक लाभाच्या घटकांमध्ये **'नवीन सिंचन विहीर (पुनर्भरणासह)'** हा घटक समाविष्ट करण्यात आला आहे. २७ नोव्हेंबर २०२६ रोजी प्रकल्प संचालकांनी या घटकासाठी मार्गदर्शक सूचना जारी केल्या आहेत. त्यांचा सोपा सारांश खाली दिला आहे.
