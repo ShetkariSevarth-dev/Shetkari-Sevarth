@@ -175,7 +175,9 @@
 
   /* Tables (markdown | a | b |) */
   .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--sv-border);border-radius:14px;box-shadow:0 4px 12px rgba(15,80,45,.06);-webkit-overflow-scrolling:touch}
-  .table-wrap table{border-collapse:collapse;width:100%;min-width:560px;font:500 14.5px/1.6 'Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif}
+  .table-wrap table{border-collapse:collapse;width:100%;min-width:0;font:500 14.5px/1.6 'Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif}
+  .table-wrap table.c4,.table-wrap table.c5,.table-wrap table.c6,.table-wrap table.c7{min-width:560px}
+  .table-wrap table.c2 th,.table-wrap table.c3 th{white-space:normal}
   .table-wrap th{background:linear-gradient(112deg,#064e36,#087443);color:#fff;font-weight:700;padding:10px 12px;white-space:nowrap}
   .table-wrap td{padding:9px 12px;border-top:1px solid var(--sv-border);vertical-align:top}
   .table-wrap tbody tr:nth-child(even){background:#f0fdf4}
