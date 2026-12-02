@@ -67,7 +67,7 @@ def table_html(rows):
     def cell(tag, txt, i):
         al = aligns[i] if i < len(aligns) else "left"
         return f'<{tag} style="text-align:{al}">{inline(txt)}</{tag}>'
-    out = ['<div class="table-wrap"><table><thead><tr>' + "".join(cell("th", c, i) for i, c in enumerate(head)) + "</tr></thead><tbody>"]
+    out = [f'<div class="table-wrap"><table class="c{len(head)}"><thead><tr>' + "".join(cell("th", c, i) for i, c in enumerate(head)) + "</tr></thead><tbody>"]
     for r in body:
         out.append("<tr>" + "".join(cell("td", c, i) for i, c in enumerate(split_row(r))) + "</tr>")
     out.append("</tbody></table></div>")
