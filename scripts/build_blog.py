@@ -36,6 +36,13 @@ def img_src(u):
     if re.match(r"^(https?:)?//|^/|^data:", u): return u
     return "/blog/images/" + u
 
+def prefer_png(u):
+    """/blog/images/x.svg -> /blog/images/x.png जर तो repository मध्ये असेल (svg_to_png.py बनवतो)"""
+    if u and u.lower().endswith(".svg") and u.startswith("/"):
+        if (ROOT / (u.lstrip("/")[:-4] + ".png")).exists():
+            return u[:-4] + ".png"
+    return u
+
 def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
@@ -131,7 +138,7 @@ def parse(path):
                 k, v = l.split(":", 1); meta[k.strip().lower()] = v.strip().strip('"\'')
         body = m.group(2)
         # चुकून [नाव](link) असे लिहिले तरी link चालावी
-        for k in ("source_url", "cta_url", "image"):
+        for k in ("source_url", "cta_url", "image", "banner"):
             mm = re.match(r"^\[[^\]]*\]\(([^)\s]+)\)$", meta.get(k, ""))
             if mm: meta[k] = mm.group(1)
     return meta, body
@@ -150,8 +157,9 @@ def css_url(u):
     return html.escape(u.replace("'", "%27"), quote=True)
 
 def thumb(post):
-    if post["image"]:
-        return f'<div class="thumb" style="background-image:url(\'{css_url(post["image"])}\')"></div>'
+    pic = post["image"] or post["banner"]
+    if pic:
+        return f'<div class="thumb" style="background-image:url(\'{css_url(pic)}\')"></div>'
     return f'<div class="thumb">{post["emoji"]}</div>'
 
 def card(post):
@@ -160,6 +168,10 @@ def card(post):
             f'<p>{html.escape(post["description"])}</p></div></a>')
 
 def hero(post):
+    if post["banner"]:      # चित्रातच शीर्षक असते, म्हणून चित्र वर आणि खाली साधे शीर्षक
+        return (f'<figure class="banner"><img src="{html.escape(post["banner"], quote=True)}" alt="{html.escape(post["title"], quote=True)}" decoding="async"></figure>'
+                f'<div class="banner-title"><h1>{html.escape(post["title"])}</h1>'
+                f'<p class="meta">📅 {post["date_mr"]} &nbsp;·&nbsp; ⏱ वाचन वेळ सुमारे {mr_num(post["mins"])} मिनिटे</p></div>')
     style = ""
     if post["image"]:
         style = (f' style="background-image:linear-gradient(180deg,rgba(6,78,59,.15) 0%,rgba(6,78,59,.88) 100%),'
@@ -236,7 +248,8 @@ def main():
         except ValueError: print(f"skip {p.name}: missing/invalid date (use YYYY-MM-DD)"); continue
         if d > today: print(f"scheduled {p.name} -> {d}"); continue
         posts.append({"slug": p.stem, "d": d, "date_mr": mr_date(d), "title": meta.get("title") or p.stem,
-                      "description": meta.get("description", ""), "image": img_src(meta["image"]) if meta.get("image") else "",
+                      "description": meta.get("description", ""), "image": prefer_png(img_src(meta["image"])) if meta.get("image") else "",
+                      "banner": prefer_png(img_src(meta["banner"])) if meta.get("banner") else "",
                       "alt": meta.get("image_alt", ""), "emoji": meta.get("emoji", DEFAULT_EMOJI),
                       "tag": meta.get("tag", ""), "mins": minutes(body), "body": body,
                       "updated": parse_date(meta.get("updated", "")), "source": meta.get("source", ""), "source_url": meta.get("source_url", ""),
@@ -250,7 +263,8 @@ def main():
         related = ('<h2 class="sec-title">📚 इतर लेख</h2><div class="cards">' + "".join(card(x) for x in others) + "</div>") if others else ""
         body_html, toc = md_to_html(post["body"])
         page_body = hero(post) + info_row(post) + toc_html(toc) + f"<article>{body_html}</article>" + share(post) + wa_card() + cta(post) + related
-        image = post["image"] or DEFAULT_OG_IMAGE
+        image = post["banner"] or post["image"] or DEFAULT_OG_IMAGE
+        if image.lower().endswith(".svg"): image = DEFAULT_OG_IMAGE      # WhatsApp/Google SVG दाखवत नाहीत
         og = f'<meta property="og:image" content="{html.escape(abs_url(image), quote=True)}">\n<meta name="twitter:card" content="summary_large_image">\n' + json_ld(post, url, image)
         page = fill(TEMPLATE, title=html.escape(post["title"]), description=html.escape(post["description"], quote=True),
                     url=url, og_image_tag=og, body=page_body, wa_channel=WA_CHANNEL)
@@ -264,7 +278,7 @@ def main():
         '<body><p><a href="/#blog">ब्लॉग पाहण्यासाठी येथे क्लिक करा</a></p></body></html>', encoding="utf-8")
     (OUT / "posts.json").write_text(json.dumps(
         [{"title": x["title"], "description": x["description"], "date": x["d"].isoformat(), "date_mr": x["date_mr"],
-          "url": f"blog/{x['slug']}.html", "image": x["image"], "emoji": x["emoji"]} for x in posts],
+          "url": f"blog/{x['slug']}.html", "image": x["image"] or x["banner"], "emoji": x["emoji"]} for x in posts],
         ensure_ascii=False, indent=1), encoding="utf-8")        # index.html चा "ब्लॉग" tab हे वाचतो
     urls = [f"{SITE}/blog/{x['slug']}.html" for x in posts]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
