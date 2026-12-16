@@ -169,6 +169,13 @@
   .toc a:hover{text-decoration:underline}
   article h2{scroll-margin-top:12px}
 
+  /* Banner (चित्रातच शीर्षक असलेले) */
+  .banner{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 14px 32px rgba(6,78,59,.22);background:#0b3d1e}
+  .banner img{display:block;width:100%;height:auto}
+  .banner-title{padding:16px 4px 0}
+  .banner-title h1{margin:0;font:700 clamp(21px,4vw,28px)/1.5 'Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif;color:#064e3b}
+  .banner-title .meta{margin:6px 0 0;font-size:13px;color:#4b5563}
+
   /* Photos */
   article figure{margin:20px 0;text-align:center}
   article figure a{display:block}
@@ -293,6 +300,7 @@
     article{box-shadow:none;border:0;padding:0;background:none;margin-top:10px}
     h2,h3{break-after:avoid}
     figure{break-inside:avoid}
+    .banner{box-shadow:none;border-radius:0}
     article figure img{box-shadow:none}
     table,tr,blockquote{break-inside:avoid}
     .table-wrap{overflow:visible;box-shadow:none}
