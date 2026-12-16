@@ -1,9 +1,9 @@
 name: Build blog
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "30 0 * * *"        # रोज सकाळी ६ वाजता (भारतीय वेळ)
   push:
-    paths: ["blog/posts/**", "blog/template.html", "scripts/build_blog.py"]
+    paths: ["blog/posts/**", "blog/images/**", "blog/template.html", "scripts/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,7 +14,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+
+      # SVG बॅनरला PNG नाही का, ते तपासा
+      - name: Check SVG banners
+        id: svg
+        run: python scripts/svg_to_png.py --check
+
+      # फक्त गरज असेल तरच ब्राउझर बसवला जातो (सुमारे १ मिनिट)
+      - name: Install browser
+        if: steps.svg.outputs.need == 'true'
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Convert SVG to PNG
+        if: steps.svg.outputs.need == 'true'
+        run: python scripts/svg_to_png.py
+
       - run: python scripts/build_blog.py
+
       - name: Commit generated pages
         run: |
           git config user.name "blog-bot"
