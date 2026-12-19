@@ -8,6 +8,8 @@
   <title id="pageTitle">शेतकरी सेवार्थ | Shetkari Sevarth</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="portal-data.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +140,7 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
 </style>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col justify-between">
+  <div id="scrollBar" class="fixed top-0 left-0 h-1 w-full z-50 origin-left bg-gradient-to-r from-amber-400 to-emerald-600" style="transform:scaleX(0)"></div>
 
   <!-- Top Bar / Header -->
   <header class="hero-gradient text-white shadow-md">
@@ -174,7 +177,7 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
   <!-- नवीन अपडेट्स स्क्रोलिंग पट्टी -->
   <div class="bg-amber-100 border-b border-amber-300 text-amber-900 py-2.5 px-4 shadow-inner">
     <div class="max-w-7xl mx-auto flex items-center gap-3">
-      <span class="bg-red-600 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse whitespace-nowrap">
+      <span id="updateBadge" class="bg-red-600 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
         नवीन अपडेट
       </span>
       <div id="updatesTicker" class="ticker-window text-xs sm:text-sm font-medium" aria-label="नवीन अपडेट्स">
@@ -295,6 +298,73 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
       return queryWords.every(word => text.includes(word));
     }
 
+    // ===== GSAP effects (CDN न चालल्यास किंवा reduced-motion असल्यास आपोआप बंद) =====
+    const FX = !!(window.gsap && window.ScrollTrigger) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (FX) gsap.registerPlugin(ScrollTrigger);
+    const fxTrans = (els, off) => gsap.utils.toArray(els).forEach(e => { e.style.transition = off ? 'none' : ''; });
+    let cardTriggers = [];
+
+    // 1) Header: शीर्षक वरून येते, मग बटणे एकामागून एक
+    function fxHeader() {
+      if (!FX) return;
+      const controls = gsap.utils.toArray('header .flex-wrap > *');
+      fxTrans(controls, true);
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('#headerTitle', { y: -30, autoAlpha: 0, letterSpacing: '0.2em', duration: 1, clearProps: 'all' })
+        .from(controls, { y: -20, autoAlpha: 0, stagger: 0.12, duration: 0.6, clearProps: 'transform,opacity,visibility', onComplete: () => fxTrans(controls, false) }, '-=0.5');
+    }
+
+    // 2) Scroll करताना cards एकामागून एक वर येतात  +  3) [नवीन] badge "पॉप" होतो
+    function fxCards(grid) {
+      if (!FX) return;
+      cardTriggers.forEach(t => t.kill());
+      const cards = gsap.utils.toArray(grid.querySelectorAll('.scheme-card'));
+      if (!cards.length) return;
+      fxTrans(cards, true);
+      gsap.set(cards, { autoAlpha: 0, y: 40 });
+      cardTriggers = ScrollTrigger.batch(cards, {
+        start: 'top 92%', once: true,
+        onEnter: batch => {
+          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.07, overwrite: true,
+            clearProps: 'transform,opacity,visibility', onComplete: () => fxTrans(batch, false) });
+          gsap.from(batch.flatMap(c => [...c.querySelectorAll('span.bg-red-100')]),
+            { scale: 0, rotation: -15, duration: 0.5, ease: 'back.out(3)', delay: 0.4, stagger: 0.07 });
+        }
+      });
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }
+
+    // 4) Card वर माउस नेला की emoji उडी मारतो (elastic bounce)
+    function fxHover() {
+      if (!FX) return;
+      document.querySelector('main').addEventListener('mouseover', e => {
+        const card = e.target.closest('.scheme-card');
+        if (!card || card.contains(e.relatedTarget)) return;
+        const emoji = card.querySelector('span.text-3xl');
+        if (!emoji) return;
+        emoji.style.display = 'inline-block';
+        gsap.killTweensOf(emoji);
+        gsap.timeline()
+          .to(emoji, { scale: 1.35, rotation: -12, duration: 0.15, ease: 'power2.out' })
+          .to(emoji, { scale: 1, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.3)' });
+      });
+    }
+
+    // 5) वरची प्रगती पट्टी: पान scroll केले तसे भरते (scrub)
+    function fxProgress() {
+      if (!FX) return;
+      gsap.fromTo('#scrollBar', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    }
+
+    // बोनस: "नवीन अपडेट" लेबल दर काही सेकंदांनी हलते
+    function fxBadge() {
+      if (!FX) return;
+      gsap.timeline({ repeat: -1, repeatDelay: 3 })
+        .to('#updateBadge', { rotation: -5, duration: 0.07 })
+        .to('#updateBadge', { rotation: 5, duration: 0.07, repeat: 5, yoyo: true })
+        .to('#updateBadge', { rotation: 0, duration: 0.07 });
+    }
+
     function renderSchemes(filteredList = schemesData) {
       const grid = document.getElementById('schemesGrid');
       grid.innerHTML = '';
@@ -330,6 +400,7 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
         `;
         grid.appendChild(card);
       });
+      fxCards(grid);
     }
 
     function handleSearch() {
@@ -421,32 +492,25 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
         return;
       }
       grid.innerHTML = list.map(p => `
-        <a href="${escapeHTML(p.url)}" class="scheme-card bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs text-left">
-          ${p.image
-            ? `<div style="height:130px;background:#d1fae5 url('${escapeHTML(String(p.image).replace(/'/g, '%27'))}') center/cover no-repeat"></div>`
-            : `<div style="height:130px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);display:flex;align-items:center;justify-content:center;font-size:44px">${escapeHTML(p.emoji || '🌾')}</div>`}
-          <div class="p-4 pb-0">
+        <a href="${escapeHTML(p.url)}" class="scheme-card bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between shadow-xs text-left">
+          <div>
             <span class="text-[11px] text-gray-500">${escapeHTML(p.date_mr || p.date)}</span>
             <h4 class="font-bold text-sm text-gray-900 mt-1">${escapeHTML(p.title)}</h4>
             <p class="text-xs text-gray-600 mt-1">${escapeHTML(p.description || '')}</p>
           </div>
-          <span class="m-4 mt-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-xl text-xs transition inline-block text-center">
+          <span class="mt-4 w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-xl text-xs transition inline-block text-center">
             ${currentLang === 'mr' ? 'लेख वाचा →' : 'Read article →'}
           </span>
         </a>`).join('');
+      fxCards(grid);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderSchemes();
       renderAnnouncements();
+      fxHeader(); fxBadge(); fxHover(); fxProgress();
       if (location.hash === '#blog') showTab('blog');
     });
   </script>
-<style>
-  .wa-float{position:fixed;right:14px;bottom:14px;z-index:50;display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-  .wa-float:hover{background:#1ebe5b}
-  @media(max-width:640px){.wa-float span{display:none}.wa-float{padding:13px 15px;font-size:20px}}
-</style>
-<a class="wa-float" href="https://whatsapp.com/channel/0029VbE0FkvGufIxAZ0NQk2m" target="_blank" rel="noopener" aria-label="WhatsApp चॅनेल जॉइन करा">💬 <span>WhatsApp चॅनेल जॉइन करा</span></a>
 </body>
 </html>
