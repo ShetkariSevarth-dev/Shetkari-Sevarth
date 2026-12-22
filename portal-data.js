@@ -199,11 +199,11 @@ window.PORTAL_DATA = {
       "newTag": false
     },
     {
-      "mr": "शेततळे व अस्तरीकरण",
+      "mr": "मुख्यमंत्री शाश्वत कृषी सिंचन योजना -वैयक्तिक शेततळे",
       "en": "Farm Pond & Plastic Lining",
       "emoji": "🏞️",
-      "url": "#",
-      "status": "coming-soon",
+      "url": "msksy-info.html",
+      "status": "ok",
       "newTag": false
     },
     {
