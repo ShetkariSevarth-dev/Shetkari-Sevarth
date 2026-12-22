@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वैयक्तिक शेततळे अंदाजपत्रक बनवा | शेतकरी सेवार्थ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+  :root{--sv-forest:#075b3b;--sv-green:#13834b;--sv-ink:#163b2a;--sv-border:#d2efda}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Sans Devanagari','Nirmala UI',Arial,sans-serif;
+    font-size:14px;line-height:1.65;color:var(--sv-ink);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(ellipse at 7% 8%,rgba(167,243,208,.52),transparent 28%),
+      radial-gradient(ellipse at 94% 22%,rgba(190,242,100,.28),transparent 25%),
+      linear-gradient(145deg,#f4fff6 0%,#effaf0 52%,#fffdf2 100%);
+  }
+  body:before{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
+    background:radial-gradient(circle at 2% 92%,rgba(34,197,94,.10) 0 70px,transparent 72px),
+               radial-gradient(circle at 98% 5%,rgba(132,204,22,.12) 0 100px,transparent 102px)}
+
+  /* Header */
+  .hero-gradient{
+    background:linear-gradient(112deg,#064e36 0%,#087443 48%,#23934e 78%,#76b82a 100%);
+    color:#fff;box-shadow:0 8px 24px rgba(6,78,59,.18);
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  .hero-gradient:after{content:"";position:absolute;z-index:-1;right:-45px;top:-90px;width:260px;height:240px;
+    border:22px solid rgba(190,242,100,.24);border-radius:62% 38% 60% 40%;transform:rotate(-24deg);pointer-events:none}
+  .hero-gradient:before{content:"";position:absolute;z-index:-1;left:-65px;bottom:-120px;width:220px;height:180px;
+    border-radius:55% 45% 40% 60%;background:rgba(167,243,208,.12);transform:rotate(25deg);pointer-events:none}
+  .sv-header-title h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:#fff;margin:0}
+  @media(min-width:640px){.sv-header-title h1{font-size:30px}}
+  @media(min-width:768px){.sv-header-title h1{font-size:36px}}
+
+  /* Notices bar */
+  .sv-global-notices{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:0 auto 12px;
+    padding:10px 16px;background:#fef3c7;border-bottom:1px solid #fcd34d;color:#78350f}
+  .sv-notice-label{flex:0 0 auto;background:#dc2626;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+  .sv-notice-window{overflow:hidden;min-width:0;flex:1}
+  .sv-notice-track{display:flex;align-items:center;gap:32px;width:max-content;min-width:100%;font-size:14px;font-weight:650;line-height:1.6}
+  .sv-notice-item{white-space:nowrap}
+  .sv-global-notices a{color:#78350f;text-decoration:none}
+  .sv-global-notices a:hover{text-decoration:underline}
+  @media(max-width:640px){.sv-global-notices{padding:8px 10px}.sv-notice-track{font-size:12px;gap:20px}.sv-notice-label{font-size:10px;padding:4px 7px}}
+  @media(prefers-reduced-motion:no-preference){
+    .sv-notice-track.is-moving{animation:svTicker 36s linear infinite}
+    .sv-notice-window:hover .sv-notice-track{animation-play-state:paused}
+  }
+  @keyframes svTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Form */
+  .sv-section{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(236,253,240,.92));
+    border:1px solid var(--sv-border);border-radius:18px;box-shadow:0 5px 15px rgba(22,101,52,.08);
+    padding:18px 16px 6px;margin:0 0 16px;min-width:0}
+  .sv-section legend{font-weight:800;font-size:15px;color:#064e3b;padding:0 8px;margin-left:-8px}
+  .sv-field{margin-bottom:14px}
+  .sv-field label{display:block;font-weight:700;font-size:13px;color:#14532d;margin-bottom:4px}
+  .sv-field input,.sv-field select{
+    width:100%;min-height:46px;padding:9px 12px;font:inherit;font-size:16px;color:var(--sv-ink);
+    background:#fff;border:1.5px solid #bfe6cc;border-radius:12px}
+  .sv-field input:focus,.sv-field select:focus{outline:3px solid #fbbf24;outline-offset:1px;border-color:#13834b}
+  .sv-field [aria-invalid="true"]{border-color:#dc2626}
+  .err{color:#b91c1c;font-size:12px;font-weight:600;margin-top:3px}
+  #send{width:100%;min-height:52px;border:0;border-radius:999px;background:#047857;color:#fff;
+    font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(4,120,87,.25);
+    transition:filter .18s ease,transform .18s ease}
+  #send:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  #send:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+  #send:disabled{background:#7aa896;cursor:wait;transform:none}
+  #status{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;font-weight:700;font-size:14px}
+  #status.ok{display:block;background:#dcfce7;color:#14532d;border:1px solid #86d6a0}
+  #status.bad{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+
+  /* Footer */
+  .sv-site-footer{background:linear-gradient(110deg,#064e36,#087443 65%,#14532d);color:#e5f8eb;text-align:center;
+    border-top:4px solid #86c83f;padding:24px 16px;font-size:13px;line-height:1.8}
+  .sv-footer-inner{max-width:900px;margin:0 auto}
+  .sv-footer-note{color:#f0fff4;font-size:14px;font-weight:600;margin:0 0 6px}
+  .sv-footer-email{margin:4px 0}
+  .sv-footer-email a{color:#c5f6a7;text-decoration:underline;text-underline-offset:3px;font-weight:700;overflow-wrap:anywhere}
+  .sv-footer-copy{color:#d1e7d7;margin:8px 0 0}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  body,body *{font-family:'Tiro Devanagari Marathi','Nirmala UI',serif!important}
+  #overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(6,45,32,.9);color:#fff;text-align:center;padding:16px}
+  #overlay[hidden]{display:none}
+  #ring{width:min(70vw,260px);height:auto}
+  #ring circle{fill:none;stroke-width:9;stroke:rgba(255,255,255,.18)}
+  #ring #arc{stroke:#bef264;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear}
+  #ring text{fill:#fff;font-size:44px}
+</style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col justify-between">
+
+  <header class="hero-gradient">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-center" style="min-height:88px">
+      <a href="index.html" class="sv-header-title flex items-center"><h1>शेतकरी सेवार्थ</h1></a>
+    </div>
+  </header>
+
+  <div class="sv-global-notices" role="region" aria-label="महत्त्वाच्या सूचना">
+    <span class="sv-notice-label">📢 महत्त्वाच्या सूचना</span>
+    <div class="sv-notice-window"><div class="sv-notice-track" id="svGlobalNoticeTrack"><span>सूचना लोड होत आहेत...</span></div></div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 py-4 w-full flex-grow">
+    <a href="estimates.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-white border border-emerald-200 px-3 py-2 rounded-full shadow-sm mb-3">← अंदाजपत्रक यादीकडे</a>
+
+    <div class="bg-white rounded-3xl p-5 md:p-8 shadow-md border border-emerald-100">
+
+      <div class="text-center border-b pb-4 mb-5">
+        <span class="inline-block text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-400 px-3.5 py-1 rounded-full mb-2">💧 वैयक्तिक शेततळे</span>
+        <h2 class="text-lg md:text-2xl font-black text-emerald-900">मुख्यमंत्री शाश्वत कृषी सिंचन योजना — वैयक्तिक शेततळे</h2>
+      </div>
+
+      <form id="f" novalidate>
+<fieldset class="sv-section"><legend>शेतकऱ्याची माहिती</legend><div class="grid sm:grid-cols-2 gap-x-4">
+<div class="sv-field"><label for="farmerName">१. शेतकऱ्याचे नाव</label><input id="farmerName" name="farmerName" type="text"  required><div class="err" data-for="farmerName"></div></div>
+<div class="sv-field"><label for="village">२. गाव</label><input id="village" name="village" type="text"  required><div class="err" data-for="village"></div></div>
+<div class="sv-field"><label for="officer">३. उप कृषी अधिकारी मुख्यालय (ऐच्छिक)</label><input id="officer" name="officer" type="text"><div class="err" data-for="officer"></div></div>
+<div class="sv-field"><label for="circle">४. मंडळ कृषी अधिकारी मुख्यालय (ऐच्छिक)</label><input id="circle" name="circle" type="text"><div class="err" data-for="circle"></div></div>
+<div class="sv-field"><label for="taluka">५. तालुका</label><input id="taluka" name="taluka" type="text"  required><div class="err" data-for="taluka"></div></div>
+<div class="sv-field"><label for="district">६. जिल्हा</label><input id="district" name="district" type="text"  required><div class="err" data-for="district"></div></div>
+</div></fieldset>
+<fieldset class="sv-section"><legend>शेततळ्याची माहिती</legend><div class="grid sm:grid-cols-2 gap-x-4">
+<div class="sv-field"><label for="surveyNo">७. वैयक्तिक शेततळे घ्यावयाच्या शेताचा भूमापन क्र.</label><input id="surveyNo" name="surveyNo" type="text"  required><div class="err" data-for="surveyNo"></div></div>
+<div class="sv-field"><label for="area8A">८. ८ अ नुसार क्षेत्र (हेक्टर)</label><input id="area8A" name="area8A" type="text" inputmode="decimal" required><div class="err" data-for="area8A"></div></div>
+<div class="sv-field"><label for="pondSize">९. शेततळ्याचे आकारमान</label><select id="pondSize" name="pondSize" required><option value="">निवडा</option><option value="१५ x १५ x ३ मी.">१५ x १५ x ३ मी.</option><option value="२० x १५ x ३ मी.">२० x १५ x ३ मी.</option><option value="२० x २० x ३ मी.">२० x २० x ३ मी.</option><option value="२५ x २० x ३ मी.">२५ x २० x ३ मी.</option><option value="२५ x २५ x ३ मी.">२५ x २५ x ३ मी.</option><option value="३० x २५ x ३ मी.">३० x २५ x ३ मी.</option><option value="३० x ३० x ३ मी.">३० x ३० x ३ मी.</option><option value="३४ x ३४ x ३ मी.">३४ x ३४ x ३ मी.</option></select><div class="err" data-for="pondSize"></div></div>
+<div class="sv-field"><label for="inletOutlet">१०. शेततळ्याचा प्रकार (इनलेट आउटलेट)</label><select id="inletOutlet" name="inletOutlet" required><option value="">निवडा</option><option value="इनलेट आउटलेट सह">इनलेट आउटलेट सह</option><option value="इनलेट आउटलेट विरहीत">इनलेट आउटलेट विरहीत</option></select><div class="err" data-for="inletOutlet"></div></div>
+<div class="sv-field"><label for="slope">११. शेततळ्याचा बाजू उतार (काळ्या मातीसाठी 1:1.5 निवडावा)</label><select id="slope" name="slope" required><option value="">निवडा</option><option value="1:1">1:1</option><option value="1:1.5">1:1.5</option></select><div class="err" data-for="slope"></div></div>
+<div class="sv-field"><label for="areaType">१२. क्षेत्राचा प्रकार</label><select id="areaType" name="areaType" required><option value="">निवडा</option><option value="सर्वसाधारण क्षेत्र">सर्वसाधारण क्षेत्र</option><option value="आदिवासी उपयोजना व डोंगराळ क्षेत्र">आदिवासी उपयोजना व डोंगराळ क्षेत्र</option></select><div class="err" data-for="areaType"></div></div>
+</div></fieldset>
+<fieldset class="sv-section"><legend>नमुना चाचणी खड्डा</legend><div class="grid sm:grid-cols-2 gap-x-4">
+<div class="sv-field sm:col-span-2"><label for="soilRatio">१३. काम करण्यापूर्वी घेतलेल्या नमुना चाचणी खड्ड्यानुसार i) माती व मऊ मुरूम, ii) कठिण मुरूम आणि iii) मऊ खडक यांचे प्रमाण किती टक्के आहे?</label><input id="soilRatio" name="soilRatio" type="text" placeholder="30:55:15" maxlength="11" inputmode="numeric" autocomplete="off" aria-describedby="soilHint" required><p id="soilHint" class="text-xs text-gray-600 mt-1">या क्रमाने अंक टाका, उदा. 30:55:15. तिन्हींची बेरीज १०० असावी.</p><div class="err" data-for="soilRatio"></div></div>
+</div></fieldset>
+<button type="submit" id="send">अंदाजपत्रक तयार करा</button>
+<a id="pdfLink" hidden class="block text-center mt-3 font-bold text-emerald-800 underline">📄 अंदाजपत्रक PDF डाउनलोड करा</a>
+<button type="button" id="newBtn" hidden class="w-full mt-3 py-3 rounded-full border-2 border-emerald-700 text-emerald-800 bg-white font-bold">नवीन अंदाजपत्रक बनवा</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+
+    </div>
+  </main>
+  <div id="overlay" hidden role="status">
+    <svg id="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100"/><text id="count" x="60" y="62" text-anchor="middle" dominant-baseline="middle">10</text></svg>
+    <p id="waitText" class="text-lg"></p>
+  </div>
+
+  <footer class="sv-site-footer" role="contentinfo"><div class="sv-footer-inner"><p class="sv-footer-note">सदर माहिती आपल्या उपयुक्त वाटल्यास किंवा सूचना असल्यास संपर्क साधू शकता.</p><p class="sv-footer-email">📧 ई-मेल: <a href="mailto:shetkarisevarthofficial@gmail.com">shetkarisevarthofficial@gmail.com</a></p><p class="sv-footer-copy">© २०२६ शेतकरी सेवार्थ | सर्व हक्क सुरक्षित</p></div></footer>
+
+<script src="portal-data.js?v=shared"></script>
+<script>
+(function(){
+ function loadSharedNotices(){
+  var track=document.getElementById('svGlobalNoticeTrack');
+  if(!track)return;
+  var items=(window.PORTAL_DATA&&Array.isArray(window.PORTAL_DATA.announcements))?window.PORTAL_DATA.announcements:[];
+  track.innerHTML='';
+  if(!items.length){track.textContent='सध्या नवीन अपडेट उपलब्ध नाही.';return;}
+  function add(item){
+   var span=document.createElement('span');span.className='sv-notice-item';
+   var label=(item.emoji?item.emoji+' ':'')+(item.text||'');
+   if(item.url){var a=document.createElement('a');a.href=item.url;a.textContent=label;span.appendChild(a);}
+   else span.textContent=label;
+   track.appendChild(span);
+  }
+  items.forEach(add);
+  if(items.length>1){items.forEach(add);track.classList.add('is-moving');}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSharedNotices);
+ else loadSharedNotices();
+})();
+</script>
+
+<script>
+  // Apps Script Deploy केल्यावर मिळालेली Web app URL खालील अवतरण चिन्हांत टाका
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzIPwF33qjEM-Lwrl0xfeU0Adj5XUCxKT8UKdeyXTToxAebqFchM1tFsTkWwjJUPNWQ/exec";
+
+  const form = document.getElementById("f");
+  const statusBox = document.getElementById("status");
+  const sendBtn = document.getElementById("send");
+  const MR = "०१२३४५६७८९";
+  const toEnglish = s => String(s).replace(/[०-९]/g, d => MR.indexOf(d)).trim();
+
+  function setError(el, msg) {
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    document.querySelector('.err[data-for="' + el.id + '"]').textContent = msg;
+  }
+  function check(el) {
+    const v = toEnglish(el.value);
+    if (!v) return el.required ? "ही माहिती भरा." : "";
+    if (el.id === "area8A" && !(Number(v.replace(",", ".")) > 0)) return "फक्त अंक टाका, उदा. 1.20";
+    if (el.id === "soilRatio") {
+      const m = v.replace(/\s/g, "").match(/^(\d{1,3}):(\d{1,3}):(\d{1,3})$/);
+      if (!m) return "तीन अंक : ने वेगळे करून टाका, उदा. 30:55:15";
+      const sum = +m[1] + +m[2] + +m[3];
+      if (sum !== 100) return "बेरीज चुकली आहे. बेरीज १०० असावी, सध्या " + sum + " आहे.";
+    }
+    return "";
+  }
+  function show(type, text) { statusBox.className = type; statusBox.textContent = text; }
+
+  // ८ अ क्षेत्रात फक्त अंक आणि एकच दशांश चिन्ह
+  const area = document.getElementById("area8A");
+  area.addEventListener("input", () => {
+    const [whole, ...rest] = toEnglish(area.value).replace(/,/g, ".").replace(/[^0-9.]/g, "").split(".");
+    area.value = rest.length ? whole + "." + rest.join("") : whole;
+  });
+
+  // दोन अंकांनंतर ":" आपोआप येतो
+  const soil = document.getElementById("soilRatio");
+  soil.addEventListener("input", e => {
+    const deleting = (e.inputType || "").startsWith("delete");
+    const parts = [""];
+    for (const c of toEnglish(soil.value)) {
+      let i = parts.length - 1;
+      if (c === ":") { if (parts[i] && i < 2) parts.push(""); }
+      else if (/\d/.test(c)) {
+        if (parts[i].length === 2 && i < 2) { parts.push(""); i++; }
+        if (parts[i].length < (i < 2 ? 3 : 2)) parts[i] += c;
+      }
+    }
+    let v = parts.join(":");
+    if (!deleting && parts.length < 3 && parts[parts.length - 1].length === 2) v += ":";
+    soil.value = v;
+    // तिन्ही अंक भरताच बेरीज तपासा
+    const full = parts.length === 3 && parts[2].length === 2;
+    setError(soil, full ? check(soil) : "");
+  });
+
+  const newBtn = document.getElementById("newBtn");
+  newBtn.addEventListener("click", () => {
+    form.reset();
+    form.querySelectorAll("input, select").forEach(el => setError(el, ""));
+    document.getElementById("pdfLink").hidden = true;
+    newBtn.hidden = true;
+    show("", "");
+    document.getElementById("farmerName").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    show("", "");
+    let firstBad = null;
+    form.querySelectorAll("input, select").forEach(el => {
+      const msg = check(el);
+      setError(el, msg);
+      if (msg && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); show("bad", "लाल रंगातील चुका दुरुस्त करा."); return; }
+    if (!WEB_APP_URL.startsWith("https://")) { show("bad", "फाईलमध्ये WEB_APP_URL अजून टाकलेली नाही."); return; }
+
+    const data = new URLSearchParams(new FormData(form));
+    data.set("area8A", toEnglish(data.get("area8A")).replace(",", "."));
+    data.set("soilRatio", toEnglish(data.get("soilRatio")).replace(/\s/g, ""));
+
+    const link = document.getElementById("pdfLink");
+    link.hidden = true;
+    newBtn.hidden = true;
+    sendBtn.disabled = true;
+    // १० सेकंदांचा टायमर
+    let left = 10;
+    const overlay = document.getElementById("overlay");
+    const tick = () => {
+      document.getElementById("count").textContent = Math.max(left, 0);
+      document.getElementById("arc").style.strokeDashoffset = 100 - Math.max(left, 0) * 10;
+      document.getElementById("waitText").textContent =
+        left > 0 ? "अंदाजपत्रक तयार होत आहे..." : "आणखी थोडा वेळ थांबा...";
+    };
+    overlay.hidden = false;
+    tick();
+    const timer = setInterval(() => { left--; tick(); }, 1000);
+    const wait = new Promise(done => setTimeout(done, 10000));
+    try {
+      const res = await fetch(WEB_APP_URL, { method: "POST", body: data });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      if (!out.pdf) throw new Error("Apps Script चे New version Deploy करा.");
+      await wait;
+      const bytes = Uint8Array.from(atob(out.pdf), c => c.charCodeAt(0));
+      link.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      link.download = out.fileName;
+      link.hidden = false;
+      link.click();
+      newBtn.hidden = false;
+      show("ok", "✅ अंदाजपत्रक तयार झाले. PDF डाउनलोड न झाल्यास वरील लिंक दाबा.");
+    } catch (err) {
+      show("bad", "PDF मिळाली नाही. पुन्हा पाठवण्यापूर्वी Sheet तपासा. " + err.message);
+    } finally {
+      clearInterval(timer);
+      overlay.hidden = true;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "अंदाजपत्रक तयार करा";
+    }
+  });
+</script>
+</body>
+</html>
