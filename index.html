@@ -38,7 +38,42 @@
       transform: translateY(-3px);
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
     }
-  
+
+    /* Blog card banner image */
+    .blog-thumb {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px 12px 0 0;
+      overflow: hidden;
+      background: linear-gradient(135deg,#d1fae5,#a7f3d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      margin: -16px -16px 12px -16px;
+      width: calc(100% + 32px);
+    }
+    .blog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blog-card {
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .blog-card .blog-body {
+      padding: 14px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .blog-card .blog-body h4 { margin-top: 4px; }
+    .blog-card .read-btn {
+      margin-top: auto;
+    }
+
 /* Shared शेतकरी सेवार्थ header/footer styling */
 .sv-site-footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:24px 16px;margin-top:40px;font-size:13px;line-height:1.8;width:100%;box-sizing:border-box}
 .sv-footer-inner{max-width:900px;margin:0 auto}
@@ -298,13 +333,12 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
       return queryWords.every(word => text.includes(word));
     }
 
-    // ===== GSAP effects (CDN न चालल्यास किंवा reduced-motion असल्यास आपोआप बंद) =====
+    // ===== GSAP effects =====
     const FX = !!(window.gsap && window.ScrollTrigger) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (FX) gsap.registerPlugin(ScrollTrigger);
     const fxTrans = (els, off) => gsap.utils.toArray(els).forEach(e => { e.style.transition = off ? 'none' : ''; });
     let cardTriggers = [];
 
-    // 1) Header: शीर्षक वरून येते, मग बटणे एकामागून एक
     function fxHeader() {
       if (!FX) return;
       const controls = gsap.utils.toArray('header .flex-wrap > *');
@@ -314,7 +348,6 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
         .from(controls, { y: -20, autoAlpha: 0, stagger: 0.12, duration: 0.6, clearProps: 'transform,opacity,visibility', onComplete: () => fxTrans(controls, false) }, '-=0.5');
     }
 
-    // 2) Scroll करताना cards एकामागून एक वर येतात  +  3) [नवीन] badge "पॉप" होतो
     function fxCards(grid) {
       if (!FX) return;
       cardTriggers.forEach(t => t.kill());
@@ -334,7 +367,6 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }
 
-    // 4) Card वर माउस नेला की emoji उडी मारतो (elastic bounce)
     function fxHover() {
       if (!FX) return;
       document.querySelector('main').addEventListener('mouseover', e => {
@@ -350,13 +382,11 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
       });
     }
 
-    // 5) वरची प्रगती पट्टी: पान scroll केले तसे भरते (scrub)
     function fxProgress() {
       if (!FX) return;
       gsap.fromTo('#scrollBar', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
     }
 
-    // बोनस: "नवीन अपडेट" लेबल दर काही सेकंदांनी हलते
     function fxBadge() {
       if (!FX) return;
       gsap.timeline({ repeat: -1, repeatDelay: 3 })
@@ -491,17 +521,24 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
         grid.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 text-xs">अजून लेख उपलब्ध नाहीत.</div>';
         return;
       }
-      grid.innerHTML = list.map(p => `
-        <a href="${escapeHTML(p.url)}" class="scheme-card bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between shadow-xs text-left">
-          <div>
-            <span class="text-[11px] text-gray-500">${escapeHTML(p.date_mr || p.date)}</span>
-            <h4 class="font-bold text-sm text-gray-900 mt-1">${escapeHTML(p.title)}</h4>
-            <p class="text-xs text-gray-600 mt-1">${escapeHTML(p.description || '')}</p>
-          </div>
-          <span class="mt-4 w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-xl text-xs transition inline-block text-center">
-            ${currentLang === 'mr' ? 'लेख वाचा →' : 'Read article →'}
-          </span>
-        </a>`).join('');
+      grid.innerHTML = list.map(p => {
+        const pic = p.image || p.banner || '';
+        const thumbHTML = pic
+          ? `<div class="blog-thumb"><img src="${escapeHTML(pic)}" alt="${escapeHTML(p.title || '')}" loading="lazy" decoding="async"></div>`
+          : `<div class="blog-thumb">${escapeHTML(p.emoji || '🌾')}</div>`;
+        return `
+          <a href="${escapeHTML(p.url)}" class="scheme-card blog-card bg-white border border-gray-200 rounded-2xl flex flex-col shadow-xs text-left overflow-hidden">
+            ${thumbHTML}
+            <div class="blog-body">
+              <span class="text-[11px] text-gray-500">${escapeHTML(p.date_mr || p.date)}</span>
+              <h4 class="font-bold text-sm text-gray-900 mt-1">${escapeHTML(p.title)}</h4>
+              <p class="text-xs text-gray-600 mt-1">${escapeHTML(p.description || '')}</p>
+              <span class="read-btn mt-4 w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-xl text-xs transition inline-block text-center">
+                ${currentLang === 'mr' ? 'लेख वाचा →' : 'Read article →'}
+              </span>
+            </div>
+          </a>`;
+      }).join('');
       fxCards(grid);
     }
 
