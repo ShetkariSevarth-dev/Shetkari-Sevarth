@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#062b4a"/>
+      <stop offset="60%" stop-color="#0b4f7a"/>
+      <stop offset="100%" stop-color="#1273a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="100" r="180" fill="#ffffff" opacity="0.06"/>
+  <circle cx="80" cy="560" r="160" fill="#ffffff" opacity="0.06"/>
+  <rect x="60" y="45" width="270" height="48" rx="24" fill="#ffffff" opacity="0.15"/>
+  <text x="195" y="76" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">💧 शेतकरी सेवार्थ</text>
+  <text x="60" y="175" font-family="Arial, sans-serif" font-size="58" font-weight="bold" fill="#ffffff">नवीन सिंचन विहीर योजना</text>
+  <text x="60" y="240" font-family="Arial, sans-serif" font-size="58" font-weight="bold" fill="#ffe082">(पुनर्भरणासह) — टप्पा २</text>
+  <text x="60" y="300" font-family="Arial, sans-serif" font-size="30" fill="#d6ecff">नानाजी देशमुख कृषी संजीवनी प्रकल्प</text>
+  <rect x="60" y="345" width="330" height="120" rx="18" fill="#ffffff" opacity="0.12"/>
+  <text x="225" y="395" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffe082" text-anchor="middle">₹4 लाख</text>
+  <text x="225" y="435" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle">कमाल अनुदान</text>
+  <rect x="420" y="345" width="330" height="120" rx="18" fill="#ffffff" opacity="0.12"/>
+  <text x="585" y="395" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffe082" text-anchor="middle">पुनर्भरणासह</text>
+  <text x="585" y="435" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle">शाश्वत भूजल</text>
+  <rect x="780" y="345" width="360" height="120" rx="18" fill="#ffffff" opacity="0.12"/>
+  <text x="960" y="395" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffe082" text-anchor="middle">१५ फेब्रुवारी २०२७</text>
+  <text x="960" y="435" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle">अर्जाची अंतिम मुदत</text>
+  <rect x="0" y="540" width="1200" height="90" fill="#041d33" opacity="0.85"/>
+  <text x="60" y="595" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffffff">सविस्तर माहिती: shetkarisevarth.in</text>
+  <text x="1140" y="595" font-family="Arial, sans-serif" font-size="24" fill="#c8e6ff" text-anchor="end">#विहीरयोजना #सिंचन</text>
+</svg>
