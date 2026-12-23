@@ -238,6 +238,49 @@ def cta(post):
     return (f'<div class="cta"><p>{html.escape(note)}</p>'
             f'<a href="{html.escape(url, quote=True)}">{html.escape(text)}</a></div>')
 
+# ---- मुख्य पोर्टलच्या (index.html) "ब्लॉग" tab च्या कार्ड्सवर फोटो / emoji ----
+# index.html मध्ये फक्त एकदा आपोआप जोडले जाते (खाली मार्कर असतात); तुम्ही index.html बदलली तरी पुढच्या वेळी पुन्हा जोडले जाते.
+THUMB_START = "<!-- blog-thumbs:start (आपोआप जोडलेले - हाताने बदलू नका) -->"
+THUMB_END = "<!-- blog-thumbs:end -->"
+THUMB_JS = r"""<script>
+(function(){
+  var grid=document.getElementById('blogGrid'); if(!grid) return;
+  function addThumbs(posts){
+    grid.querySelectorAll('a[href]').forEach(function(a){
+      if(a.querySelector('.blog-thumb')) return;
+      var f=a.firstElementChild;                                   /* फोटो आधीच असेल तर पुन्हा नको */
+      if(f && /height\s*:\s*130px/.test(f.getAttribute('style')||'')) return;
+      var p=posts.filter(function(x){return x.url===a.getAttribute('href');})[0]; if(!p) return;
+      var d=document.createElement('div'); d.className='blog-thumb';
+      d.style.cssText='height:140px;border-radius:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#d1fae5,#a7f3d0)';
+      if(p.image){ d.style.background="#d1fae5 url('"+String(p.image).replace(/'/g,'%27')+"') center/cover no-repeat"; }
+      else { d.textContent=p.emoji||'\uD83C\uDF3E'; }
+      a.insertBefore(d,a.firstChild);
+    });
+  }
+  fetch('blog/posts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(posts){
+    addThumbs(posts);
+    new MutationObserver(function(){addThumbs(posts);}).observe(grid,{childList:true});
+  }).catch(function(){});
+})();
+</script>"""
+
+def ensure_portal_thumbs():
+    idx = ROOT / "index.html"
+    if not idx.exists(): return
+    h = idx.read_text(encoding="utf-8")
+    if 'id="blogGrid"' not in h: return                      # ब्लॉग tab नसलेली फाइल - काही करू नका
+    block = f"{THUMB_START}\n{THUMB_JS}\n{THUMB_END}"
+    if THUMB_START in h:
+        new = re.sub(re.escape(THUMB_START) + r".*?" + re.escape(THUMB_END), lambda m: block, h, flags=re.S)
+    else:
+        if "height:130px" in h: return                       # आधीच फोटोसह कार्ड असलेली आवृत्ती
+        head, sep, tail = h.rpartition("</body>")
+        if not sep: return
+        new = head + block + "\n" + sep + tail
+    if new != h:
+        idx.write_text(new, encoding="utf-8"); print("index.html: blog card photos enabled")
+
 def main():
     today = date.today()
     posts = []
@@ -284,6 +327,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     (OUT / "sitemap.xml").write_text(sm, encoding="utf-8")
+    ensure_portal_thumbs()
     print(f"published {len(posts)} post(s)")
 
 if __name__ == "__main__":
