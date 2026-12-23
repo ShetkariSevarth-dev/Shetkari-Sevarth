@@ -6,6 +6,7 @@
   "date_mr": "२३ डिसेंबर २०२६",
   "url": "blog/2026-12-23-navine-sinchan-vihir-punarbharan.html",
   "image": "/blog/images/navin-vihir-banner.png",
+  "banner": "/blog/images/navin-vihir-banner.png",
   "emoji": "💧"
  },
  {
@@ -15,6 +16,7 @@
   "date_mr": "१८ डिसेंबर २०२६",
   "url": "blog/2026-12-18-hydroponic-hirva-chara.html",
   "image": "/blog/images/hydroponic-chara-banner.png",
+  "banner": "/blog/images/hydroponic-chara-banner.png",
   "emoji": "🌱"
  },
  {
@@ -24,6 +26,7 @@
   "date_mr": "१६ डिसेंबर २०२६",
   "url": "blog/2026-12-16-maharashtra-dushkal-madat-package.html",
   "image": "/blog/images/drought-banner.png",
+  "banner": "/blog/images/drought-banner.png",
   "emoji": "🌾"
  },
  {
@@ -33,6 +36,7 @@
   "date_mr": "१२ डिसेंबर २०२६",
   "url": "blog/2026-12-12-baliraja-shet-rasta-yojana.html",
   "image": "",
+  "banner": "",
   "emoji": "🚜"
  },
  {
@@ -42,6 +46,7 @@
   "date_mr": "३ डिसेंबर २०२६",
   "url": "blog/2026-12-03-shetatale-yojana.html",
   "image": "",
+  "banner": "",
   "emoji": "💧"
  },
  {
@@ -51,6 +56,7 @@
   "date_mr": "३ डिसेंबर २०२६",
   "url": "blog/2026-12-03-sc-st-special-abhiyan.html",
   "image": "",
+  "banner": "",
   "emoji": "🌾"
  },
  {
@@ -60,6 +66,7 @@
   "date_mr": "२ डिसेंबर २०२६",
   "url": "blog/2026-12-02-ndksp-navin-sinchan-vihir.html",
   "image": "",
+  "banner": "",
   "emoji": "💧"
  },
  {
@@ -69,6 +76,7 @@
   "date_mr": "१ डिसेंबर २०२६",
   "url": "blog/2026-12-01-pm-kisan-ekyc.html",
   "image": "",
+  "banner": "",
   "emoji": "🪪"
  },
  {
@@ -78,6 +86,7 @@
   "date_mr": "२८ नोव्हेंबर २०२६",
   "url": "blog/2026-11-28-gahu-lagwad.html",
   "image": "",
+  "banner": "",
   "emoji": "🌾"
  },
  {
@@ -87,6 +96,7 @@
   "date_mr": "२५ नोव्हेंबर २०२६",
   "url": "blog/2026-11-25-harbhara-pik-management.html",
   "image": "",
+  "banner": "",
   "emoji": "🌾"
  },
  {
@@ -96,6 +106,7 @@
   "date_mr": "२२ नोव्हेंबर २०२६",
   "url": "blog/2026-11-25-pashudhan-udyojakata-yojana.html",
   "image": "",
+  "banner": "",
   "emoji": "🐄"
  },
  {
@@ -105,6 +116,7 @@
   "date_mr": "२२ नोव्हेंबर २०२६",
   "url": "blog/2026-11-25-chara-lagwad.html",
   "image": "",
+  "banner": "",
   "emoji": "🌽"
  },
  {
@@ -114,6 +126,7 @@
   "date_mr": "२१ नोव्हेंबर २०२६",
   "url": "blog/2026-11-21-chara-pik-nivad.html",
   "image": "",
+  "banner": "",
   "emoji": "🌾"
  },
  {
@@ -123,6 +136,7 @@
   "date_mr": "२१ नोव्हेंबर २०२६",
   "url": "blog/2026-11-21-andajpatrak-form-kasa-bharava.html",
   "image": "",
+  "banner": "",
   "emoji": "📄"
  }
 ]
