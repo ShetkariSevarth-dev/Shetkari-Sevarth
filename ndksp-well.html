@@ -33,6 +33,15 @@
     box-shadow:0 4px 12px rgba(220,38,38,.12);
   }
 
+  .video-frame-wrap{
+    position:relative;width:100%;padding-top:56.25%;
+    border-radius:12px;overflow:hidden;background:#064e36;
+    box-shadow:0 8px 20px rgba(6,78,59,.16);
+  }
+  .video-frame-wrap iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;
+  }
+
   ul.colored-bullet-list{padding-left:0;list-style-type:none;margin:0;margin-top:6px}
   ul.colored-bullet-list li{position:relative;padding-left:24px;margin-bottom:8px}
   ul.colored-bullet-list li::before{
@@ -68,6 +77,8 @@
   .doc-btn:hover{background:#047857;transform:translateY(-1px)}
   .doc-btn.red{background:#b91c1c}
   .doc-btn.red:hover{background:#991b1b}
+  .doc-btn.yt{background:#dc2626}
+  .doc-btn.yt:hover{background:#b91c1c}
 
   .sv-global-notices{width:100%;max-width:1000px;margin:10px auto 0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #b7ebc8;border-radius:12px;background:linear-gradient(100deg,#fff7d6,#f0fdf4 55%,#e2fbe9);color:#14532d;box-shadow:0 2px 8px rgba(22,101,52,.05)}
   .sv-notice-label{background:#dc2626;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
@@ -163,11 +174,24 @@
         <div class="mt-4">
           <span class="deadline-badge">📅 अर्ज करण्याची अंतिम मुदत: १५ फेब्रुवारी २०२७</span>
         </div>
-        <div class="mt-4">
+        <div class="mt-4 flex flex-wrap justify-center gap-3">
           <a href="https://dbt-ndksp.mahapocra.gov.in/IndividualFarmer/Login" target="_blank" rel="noopener noreferrer" class="portal-cta-btn">🌐 DBT पोर्टलवर ऑनलाइन अर्ज करा →</a>
+          <a href="https://www.youtube.com/watch?v=SD0A45ZkVy8" target="_blank" rel="noopener noreferrer" class="doc-btn yt py-2.5 px-4 text-sm">▶ YouTube व्हिडिओ पहा</a>
         </div>
       </div>
     </div>
+
+    <!-- व्हिडिओ मार्गदर्शन विभाग -->
+    <section class="section-card">
+      <h3 class="section-heading">🎥 योजनेविषयी सविस्तर व्हिडिओ मार्गदर्शन</h3>
+      <p>नवीन विहीर पुनर्भरणासह अनुदान, पात्रता, जागेचे निकष आणि अर्ज प्रक्रियेचे सोप्या मराठीत विश्लेषण पाहण्यासाठी खालील व्हिडिओ पहा:</p>
+      <div class="video-frame-wrap mt-3">
+        <iframe src="https://www.youtube.com/embed/SD0A45ZkVy8" title="नवीन विहीर पुनर्भरणासह अनुदान! | नानाजी देशमुख कृषी संजीवनी प्रकल्प" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="mt-3 text-right">
+        <a href="https://www.youtube.com/watch?v=SD0A45ZkVy8" target="_blank" rel="noopener noreferrer" class="doc-btn yt">📺 YouTube वर थेट उघडा ↗</a>
+      </div>
+    </section>
 
     <!-- महत्त्वाची पत्रे व अधिकृत लिंक्स -->
     <section class="section-card" style="border-left:5px solid #dc2626">
