@@ -41,7 +41,7 @@
       linear-gradient(145deg,#f4fff6 0%,#effaf0 52%,#fffdf2 100%);
   }
 
-  /* Header: Left la 'सर्व लेख' tab ani madhyabhagi 'शेतकरी सेवार्थ' */
+  /* Header */
   header{
     background:linear-gradient(112deg,#064e36 0%,#087443 48%,#23934e 78%,#76b82a 100%);
     color:#fff;box-shadow:0 8px 24px rgba(6,78,59,.18);
@@ -169,7 +169,7 @@
   .toc a:hover{text-decoration:underline}
   article h2{scroll-margin-top:12px}
 
-  /* Banner (चित्रातच शीर्षक असलेले) */
+  /* Banner */
   .banner{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 14px 32px rgba(6,78,59,.22);background:#0b3d1e}
   .banner img{display:block;width:100%;height:auto}
   .banner-title{padding:16px 4px 0}
@@ -182,7 +182,7 @@
   article figure img{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:14px;box-shadow:0 8px 22px rgba(15,80,45,.14)}
   article figcaption{margin-top:8px;font-size:14px;color:#4b5563;line-height:1.7}
 
-  /* Tables (markdown | a | b |) */
+  /* Tables */
   .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--sv-border);border-radius:14px;box-shadow:0 4px 12px rgba(15,80,45,.06);-webkit-overflow-scrolling:touch}
   .table-wrap table{border-collapse:collapse;width:100%;min-width:0;font:500 14.5px/1.6 'Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif}
   .table-wrap table.c4,.table-wrap table.c5,.table-wrap table.c6,.table-wrap table.c7{min-width:560px}
@@ -216,7 +216,7 @@
   }
   .cta a:hover{transform:translateY(-1px);background:#ecfdf5}
 
-  /* Cards (blog list + related) */
+  /* Cards (related) */
   .sec-title{font-size:clamp(19px,2.8vw,22px);color:#064e3b;margin:26px 0 12px;font-weight:800}
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
   .card{
@@ -227,16 +227,18 @@
   }
   .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -8px rgba(22,101,52,.18);border-color:#13834b}
   .thumb{
-    height:150px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);
-    background-size:cover;background-position:center;
+    width:100%;height:160px;background:#0b3d1e;
     display:flex;align-items:center;justify-content:center;font-size:48px;
+    overflow:hidden;flex-shrink:0;
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:contain;object-position:center;
+    display:block;background:#0b3d1e;
   }
   .cbody{padding:14px 16px 16px}
   .cbody .d{color:#6b7280;font-size:13px;font-family:'Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif}
   .cbody h2{margin:4px 0 6px;font-size:18px;line-height:1.45;color:#064e3b;border:0;padding:0}
   .cbody p{margin:0;font-size:14px;color:var(--sv-muted);line-height:1.7}
-  .listhead h1{font-size:clamp(22px,3.6vw,30px);color:#064e3b;margin:6px 0 4px;line-height:1.35}
-  .listhead p{margin:0 0 16px;color:var(--sv-muted)}
 
   /* WhatsApp channel */
   .wa-card{
@@ -285,7 +287,6 @@
     *,*:before,*:after{transition:none!important;animation:none!important}
   }
 
-  /* Print / "Save as PDF" */
   .print-only{display:none}
   @media print{
     body{background:#fff;color:#000;font-size:13pt;line-height:1.7}
@@ -323,7 +324,7 @@
   </div>
 </header>
 
-<!-- Homepage sarkhi firati suchna patti (portal-data.js madhun) -->
+<!-- Homepage sarkhi firati suchna patti -->
 <div class="sv-global-notices" role="region" aria-label="महत्त्वाच्या सूचना">
   <span class="sv-notice-label">📢 नवीन अपडेट</span>
   <div class="sv-notice-window">
@@ -407,14 +408,12 @@
 <script src="/portal-data.js?v=shared"></script>
 <script>
 (function(){
-  // 1. WhatsApp floating button check
   var wa=document.getElementById('svWaFloat');
   if(wa){
     var href=(wa.getAttribute('href')||'').trim();
     if(!href||href==='#'||href.indexOf('{{')===0)wa.style.display='none';
   }
 
-  // 2. Homepage sarkhya suchna load karne
   function loadSharedNotices(){
     var track=document.getElementById('svGlobalNoticeTrack');
     if(!track)return;
