@@ -114,6 +114,28 @@
       background: #d1fae5;
     }
 
+    /* ===== तुमचा नवीन कोड: "इतर लेख" card image full width ===== */
+    a[href$=".html"]:has(img) {
+      display: flex !important;
+      flex-direction: column !important;
+      height: auto !important;
+      overflow: hidden !important;
+    }
+    a[href$=".html"] div:has(> img) {
+      position: static !important;
+      height: auto !important;
+      flex-shrink: 0 !important;
+    }
+    a[href$=".html"] img {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+    }
+
 /* Shared शेतकरी सेवार्थ header/footer styling */
 .sv-site-footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:24px 16px;margin-top:40px;font-size:13px;line-height:1.8;width:100%;box-sizing:border-box}
 .sv-footer-inner{max-width:900px;margin:0 auto}
@@ -295,293 +317,4 @@ header .sv-header-title h1{margin:0!important;text-align:center!important}
       { mr: "फळपीक विमा योजना सन २०२४-२५ ते २०२५-२६", en: "Horticulture Crop Insurance", emoji: "🍎", url: "wbcis.html", status: "ok" },
       { mr: "पीक स्पर्धा", en: "Crop Competition", emoji: "🏆", url: "#", status: "coming-soon" },
       { mr: "फळबाग व इतर पिके लागवड", en: "Orchard Cultivation", emoji: "🌳", url: "#", status: "coming-soon" },
-      { mr: "प्रधानमंत्री सूक्ष्म खाद्य प्रक्रिया उन्नयन योजना (PMFME)", en: "PMFME Scheme", emoji: "🏭", url: "#", status: "coming-soon" },
-      { mr: "डॉ. बाबासाहेब आंबेडकर कृषी स्वावलंबन योजना", en: "Ambedkar Krishi Swavalamban", emoji: "🏡", url: "#", status: "coming-soon" },
-      { mr: "बिरसा मुंडा कृषि क्रांती योजना", en: "Birsa Munda Krishi Kranti", emoji: "🏹", url: "#", status: "coming-soon" },
-      { mr: "शेततळे व अस्तरीकरण", en: "Farm Pond & Plastic Lining", emoji: "🏞️", url: "#", status: "coming-soon" },
-      { mr: "ठिबक व तुषार सिंचन अनुदान", en: "Drip & Sprinkler Subsidy", emoji: "🚿", url: "#", status: "coming-soon" },
-      { mr: "ट्रॅक्टर व इतर शेती औजारे", en: "Tractor Implements Subsidy", emoji: "🚜", url: "#", status: "coming-soon" },
-      { mr: "पंपसंच व पाईप लाईन अनुदान", en: "Pump Set & Pipeline", emoji: "🔌", url: "#", status: "coming-soon" },
-      { mr: "एकात्मिक किड / रोग व्यवस्थापन", en: "Integrated Pest / Disease Management", emoji: "🩺", url: "#", status: "coming-soon" },
-      { mr: "कांदा चाळ बांधकाम", en: "Onion Storage", emoji: "🧅", url: "#", status: "coming-soon" },
-      { mr: "वृक्ष लागवड (वनशेती)", en: "Agroforestry Plantation", emoji: "🌲", url: "#", status: "coming-soon" },
-      { mr: "बियाणे खते कीटकनाशके विक्री परवाने", en: "Agri Input Licenses", emoji: "🏷️", url: "#", status: "coming-soon" },
-      { mr: "CROPSAP व HORTSAP पिकावरील कीड सर्वेक्षण", en: "CROPSAP & HORTSAP", emoji: "🔍", url: "#", status: "coming-soon" },
-      { mr: "पीक कापणी प्रयोग मार्गदर्शिका", en: "Crop Cutting Experiments", emoji: "📐", url: "#", status: "coming-soon" },
-      { mr: "मुख्यमंत्री सौर कृषी पंप योजना", en: "Solar Agriculture Pump", emoji: "☀️", url: "#", status: "coming-soon" }
-    ];
-
-    const adminSchemes = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.schemes)) ? window.PORTAL_DATA.schemes : [];
-    if (window.PORTAL_DATA && window.PORTAL_DATA.manageAllSchemes === true) {
-      schemesData = adminSchemes.filter(item => item && item.mr && item.url).map(item => ({
-        mr: item.mr, en: item.en || item.mr, emoji: item.emoji || '🌾', url: item.url,
-        status: item.status === 'coming-soon' ? 'coming-soon' : 'ok', isNew: !!item.isNew
-      }));
-    } else {
-      adminSchemes.forEach((item) => {
-        if (item && item.mr && item.url) {
-          schemesData.push({ mr: item.mr, en: item.en || item.mr, emoji: item.emoji || '🌾', url: item.url, status: item.status === 'coming-soon' ? 'coming-soon' : 'ok', isNew: !!item.isNew });
-        }
-      });
-    }
-
-    function escapeHTML(value) {
-      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    }
-
-    let currentLang = 'mr';
-
-    function renderAnnouncements() {
-      const ticker = document.getElementById('updatesTicker');
-      const items = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.announcements)) ? window.PORTAL_DATA.announcements : [];
-      ticker.innerHTML = '';
-      if (!items.length) { ticker.textContent = 'सध्या नवीन अपडेट उपलब्ध नाही.'; return; }
-      const track = document.createElement('div');
-      track.className = 'ticker-track';
-      for (let copy = 0; copy < 2; copy++) {
-        const group = document.createElement('div');
-        group.className = 'ticker-group';
-        group.setAttribute('aria-hidden', copy ? 'true' : 'false');
-        items.forEach((item) => {
-          const a = document.createElement('a');
-          a.className = 'ticker-link font-semibold';
-          a.href = item.url || '#';
-          a.textContent = `${item.emoji || '📢'} ${item.text || ''}`;
-          if (copy) a.tabIndex = -1;
-          group.appendChild(a);
-          const sep = document.createElement('span');
-          sep.textContent = '✦';
-          sep.className = 'text-amber-600';
-          group.appendChild(sep);
-        });
-        track.appendChild(group);
-      }
-      ticker.appendChild(track);
-    }
-
-    function fuzzyMatch(text, query) {
-      text = text.toLowerCase();
-      query = query.toLowerCase().trim();
-      if (!query) return true;
-      const queryWords = query.split(/\s+/);
-      return queryWords.every(word => text.includes(word));
-    }
-
-    // ===== GSAP effects =====
-    const FX = !!(window.gsap && window.ScrollTrigger) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (FX) gsap.registerPlugin(ScrollTrigger);
-    const fxTrans = (els, off) => gsap.utils.toArray(els).forEach(e => { e.style.transition = off ? 'none' : ''; });
-    let cardTriggers = [];
-
-    function fxHeader() {
-      if (!FX) return;
-      const controls = gsap.utils.toArray('header .flex-wrap > *');
-      fxTrans(controls, true);
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('#headerTitle', { y: -30, autoAlpha: 0, letterSpacing: '0.2em', duration: 1, clearProps: 'all' })
-        .from(controls, { y: -20, autoAlpha: 0, stagger: 0.12, duration: 0.6, clearProps: 'transform,opacity,visibility', onComplete: () => fxTrans(controls, false) }, '-=0.5');
-    }
-
-    function fxCards(grid) {
-      if (!FX) return;
-      cardTriggers.forEach(t => t.kill());
-      const cards = gsap.utils.toArray(grid.querySelectorAll('.scheme-card'));
-      if (!cards.length) return;
-      fxTrans(cards, true);
-      gsap.set(cards, { autoAlpha: 0, y: 40 });
-      cardTriggers = ScrollTrigger.batch(cards, {
-        start: 'top 92%', once: true,
-        onEnter: batch => {
-          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.07, overwrite: true,
-            clearProps: 'transform,opacity,visibility', onComplete: () => fxTrans(batch, false) });
-          gsap.from(batch.flatMap(c => [...c.querySelectorAll('span.bg-red-100')]),
-            { scale: 0, rotation: -15, duration: 0.5, ease: 'back.out(3)', delay: 0.4, stagger: 0.07 });
-        }
-      });
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }
-
-    function fxHover() {
-      if (!FX) return;
-      document.querySelector('main').addEventListener('mouseover', e => {
-        const card = e.target.closest('.scheme-card');
-        if (!card || card.contains(e.relatedTarget)) return;
-        const emoji = card.querySelector('span.text-3xl');
-        if (!emoji) return;
-        emoji.style.display = 'inline-block';
-        gsap.killTweensOf(emoji);
-        gsap.timeline()
-          .to(emoji, { scale: 1.35, rotation: -12, duration: 0.15, ease: 'power2.out' })
-          .to(emoji, { scale: 1, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.3)' });
-      });
-    }
-
-    function fxProgress() {
-      if (!FX) return;
-      gsap.fromTo('#scrollBar', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
-    }
-
-    function fxBadge() {
-      if (!FX) return;
-      gsap.timeline({ repeat: -1, repeatDelay: 3 })
-        .to('#updateBadge', { rotation: -5, duration: 0.07 })
-        .to('#updateBadge', { rotation: 5, duration: 0.07, repeat: 5, yoyo: true })
-        .to('#updateBadge', { rotation: 0, duration: 0.07 });
-    }
-
-    function renderSchemes(filteredList = schemesData) {
-      const grid = document.getElementById('schemesGrid');
-      grid.innerHTML = '';
-      
-      if (filteredList.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-xs">कोणतीही योजना आढळली नाही. कृपया स्पेलिंग तपासा.</div>`;
-        return;
-      }
-
-      filteredList.forEach((item) => {
-        const displayName = currentLang === 'mr' ? item.mr : item.en;
-        const isComingSoon = item.status === 'coming-soon';
-        
-        const card = document.createElement('div');
-        card.className = 'scheme-card bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between shadow-xs text-center items-center';
-        
-        let buttonHTML = '';
-        if (isComingSoon) {
-          buttonHTML = `<span class="mt-4 w-full bg-amber-50 text-amber-700 font-medium py-2 rounded-xl text-xs inline-block cursor-not-allowed">⏳ लवकरच येत आहे (Coming Soon)</span>`;
-        } else {
-          buttonHTML = `<a href="${escapeHTML(item.url)}" class="mt-4 w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2 rounded-xl text-xs transition inline-block">
-            ${currentLang === 'mr' ? 'माहिती व प्रपत्रे पहा →' : 'View Details & Forms →'}
-          </a>`;
-        }
-
-        card.innerHTML = `
-          <div>
-            <span class="text-3xl">${item.emoji}</span>
-            <h4 class="font-bold text-xs md:text-sm text-gray-900 mt-2">${escapeHTML(displayName)}</h4>
-            ${(item.isNew || String(item.mr).includes('[नवीन]')) ? '<span class="inline-block mt-2 bg-red-100 text-red-700 border border-red-200 rounded-full px-2 py-0.5 text-[10px] font-extrabold">NEW · नवीन</span>' : ''}
-          </div>
-          ${buttonHTML}
-        `;
-        grid.appendChild(card);
-      });
-      fxCards(grid);
-    }
-
-    function handleSearch() {
-      const query = document.getElementById('searchInput').value;
-      const clearBtn = document.getElementById('clearBtn');
-      if (query.length > 0) {
-        clearBtn.classList.remove('hidden');
-      } else {
-        clearBtn.classList.add('hidden');
-      }
-
-      if (currentTab === 'blog') {
-        renderBlog(blogPosts.filter(p => fuzzyMatch((p.title || '') + ' ' + (p.description || ''), query)));
-        return;
-      }
-      const filtered = schemesData.filter(item => fuzzyMatch(item.mr, query) || fuzzyMatch(item.en, query));
-      renderSchemes(filtered);
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearBtn').classList.add('hidden');
-      handleSearch();
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'mr' ? 'en' : 'mr';
-      document.getElementById('langToggleText').innerText = currentLang === 'mr' ? 'English' : 'मराठी';
-      
-      if (currentLang === 'en') {
-        document.getElementById('headerTitle').innerText = 'Shetkari Sevarth';
-        document.getElementById('listHeading').innerText = '📂 Agricultural Schemes, Guidelines & Forms List';
-        document.getElementById('listSubHeading').innerText = 'Click on the scheme you need information for:';
-        document.getElementById('searchInput').placeholder = 'Search scheme...';
-      } else {
-        document.getElementById('headerTitle').innerText = 'शेतकरी सेवार्थ';
-        document.getElementById('listHeading').innerText = '📂 कृषी योजना, मार्गदर्शक सूचना व प्रपत्रे (सर्व योजनांची सूची)';
-        document.getElementById('listSubHeading').innerText = 'खालीलपैकी ज्या योजनेची माहिती हवी असेल त्यावर क्लिक करा:';
-        document.getElementById('searchInput').placeholder = 'योजना शोधा...';
-      }
-
-      updateTabTexts();
-      handleSearch();
-    }
-
-    // ---- Tabs: योजना / ब्लॉग ----
-    let currentTab = 'schemes', blogPosts = [], blogLoaded = false;
-
-    function updateTabTexts() {
-      const mr = currentLang === 'mr';
-      document.getElementById('blogTabText').innerText = mr ? '📝 ब्लॉग' : '📝 Blog';
-      const sub = document.getElementById('listSubHeading'), inp = document.getElementById('searchInput');
-      if (currentTab === 'blog') {
-        sub.innerText = mr ? 'शेतीविषयक लेख व माहिती - वाचण्यासाठी क्लिक करा:' : 'Farming articles and information - click to read:';
-        inp.placeholder = mr ? 'लेख शोधा...' : 'Search articles...';
-      } else {
-        sub.innerText = mr ? 'खालीलपैकी ज्या योजनेची माहिती हवी असेल त्यावर क्लिक करा:' : 'Click on the scheme you need information for:';
-        inp.placeholder = mr ? 'योजना शोधा...' : 'Search scheme...';
-      }
-    }
-
-    function showTab(tab) {
-      currentTab = tab;
-      const isBlog = tab === 'blog';
-      document.getElementById('schemesGrid').classList.toggle('hidden', isBlog);
-      document.getElementById('blogGrid').classList.toggle('hidden', !isBlog);
-      document.getElementById('tabSchemes').classList.toggle('tab-active', !isBlog);
-      document.getElementById('tabBlog').classList.toggle('tab-active', isBlog);
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearBtn').classList.add('hidden');
-      updateTabTexts();
-      if (isBlog) loadBlog(); else renderSchemes(schemesData);
-      history.replaceState(null, '', isBlog ? '#blog' : location.pathname + location.search);
-    }
-
-    async function loadBlog() {
-      if (!blogLoaded) {
-        try { const r = await fetch('blog/posts.json', { cache: 'no-cache' }); blogPosts = r.ok ? await r.json() : []; }
-        catch (e) { blogPosts = []; }
-        blogLoaded = true;
-      }
-      renderBlog(blogPosts);
-    }
-
-    function renderBlog(list) {
-      const grid = document.getElementById('blogGrid');
-      if (!list.length) {
-        grid.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500 text-xs">अजून लेख उपलब्ध नाहीत.</div>';
-        return;
-      }
-      grid.innerHTML = list.map(p => {
-        const pic = p.image || p.banner || '';
-        const thumbHTML = pic
-          ? `<div class="blog-thumb"><img src="${escapeHTML(pic)}" alt="${escapeHTML(p.title || '')}" loading="lazy" decoding="async"></div>`
-          : `<div class="blog-thumb emoji-thumb">${escapeHTML(p.emoji || '🌾')}</div>`;
-        return `
-          <a href="${escapeHTML(p.url)}" class="scheme-card blog-card text-left">
-            ${thumbHTML}
-            <div class="blog-body">
-              <span class="date">${escapeHTML(p.date_mr || p.date)}</span>
-              <h4>${escapeHTML(p.title)}</h4>
-              <p>${escapeHTML(p.description || '')}</p>
-              <div class="read-btn">
-                <span>${currentLang === 'mr' ? 'लेख वाचा →' : 'Read article →'}</span>
-              </div>
-            </div>
-          </a>`;
-      }).join('');
-      fxCards(grid);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderSchemes();
-      renderAnnouncements();
-      fxHeader(); fxBadge(); fxHover(); fxProgress();
-      if (location.hash === '#blog') showTab('blog');
-    });
-  </script>
-</body>
-</html>
+      { mr: "प्रधानमंत्री सूक्ष्म खाद्य प्रक्रिया उन्नयन योजना
